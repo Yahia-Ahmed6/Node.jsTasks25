@@ -1,0 +1,46 @@
+{
+  "name": "25-flash-card-project",
+  "version": "1.0.0",
+  "description": "Flashcards app: Express 5, TypeScript, Drizzle (PostgreSQL), JWT cookie auth",
+  "main": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "build:client": "tsc -p tsconfig.client.json",
+    "dev": "npm run build:client && node --env-file-if-exists=.env --watch src/index.ts",
+    "start": "npm run build:client && node --env-file-if-exists=.env src/index.ts",
+    "db:push": "drizzle-kit push",
+    "seed": "node --env-file-if-exists=.env src/seed.ts",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.client.json --noEmit"
+  },
+  "keywords": [
+    "flashcards",
+    "typescript",
+    "express"
+  ],
+  "author": "eyad",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "drizzle-orm": "^0.44.0",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "pg": "^8.13.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/cookie-parser": "^1.4.9",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.11.0",
+    "drizzle-kit": "^0.31.0",
+    "typescript": "^5.8.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
